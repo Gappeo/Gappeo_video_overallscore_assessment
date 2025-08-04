@@ -1,10 +1,31 @@
 # Gappeo Video Interview & Overall Candidate Scoring System
 
-A comprehensive scoring system for evaluating candidates through video interviews and calculating overall hiring recommendations based on multiple assessment stages.
+A comprehensive AI-powered system for analyzing video interviews, detecting cheating behaviors, evaluating candidate confidence, and calculating overall hiring recommendations. This system provides deep video analysis capabilities including computer vision, audio processing, and behavioral analysis.
 
 ## Features
 
-### 1. Video Interview Scoring Service
+### 1. Comprehensive Video Analysis Service
+Advanced video analysis extracting 50+ metadata parameters:
+
+#### Visual Analysis
+- **Eye Movement Tracking**: Off-screen glances, eye contact duration, gaze direction
+- **Body Language Analysis**: Posture changes, slouching detection, body lean
+- **Gesture Recognition**: Hand movements, fidgeting detection, nervous habits
+- **Environment Assessment**: Background stability, lighting quality, professional setup
+
+#### Audio Analysis
+- **Typing Sound Detection**: Identifies keyboard sounds during responses
+- **Multiple Voice Detection**: Detects background voices or assistance
+- **Speech Pattern Analysis**: Silence periods, voice consistency, interruptions
+- **Echo/Feedback Detection**: Audio quality issues identification
+
+#### Behavioral Analysis
+- **Response Timing**: Pause analysis before technical vs behavioral questions
+- **Content Analysis**: Copy-paste detection, scripted response identification
+- **Vocabulary Consistency**: Sudden technical depth changes detection
+- **Interview Flow Metrics**: Interruptions, connection issues, silence periods
+
+### 2. Video Interview Scoring Service
 Comprehensive video interview evaluation with three main components:
 
 #### a) Cheating Detection
@@ -24,7 +45,7 @@ Comprehensive video interview evaluation with three main components:
 - Assesses technical skills, communication, and cultural fit
 - Follows structured scoring methodology
 
-### 2. Overall Candidate Scoring Service
+### 3. Overall Candidate Scoring Service
 Calculates final candidate scores across all evaluation stages:
 
 ## Scoring Weights
@@ -85,9 +106,99 @@ Calculates final candidate scores across all evaluation stages:
 - Voice interview score <40%
 - Overall confidence score <4.0
 
-## Usage Example
+## Video Metadata Structure
 
-### Video Interview Evaluation
+The system extracts comprehensive metadata from video interviews:
+
+```python
+video_metadata = {
+    # Basic Information
+    "duration_seconds": 3600,
+    "recording_quality": "HD",
+    "audio_quality": "clear",
+    
+    # Eye Movement Patterns
+    "eye_movement_patterns": {
+        "off_screen_glances": 15,
+        "average_eye_contact_duration": 2.5,
+        "frequent_direction_changes": True
+    },
+    
+    # Audio Anomalies
+    "audio_anomalies": {
+        "typing_sounds_detected": True,
+        "background_voices": False,
+        "audio_interruptions": 2,
+        "echo_or_feedback": False
+    },
+    
+    # Response Patterns
+    "response_patterns": {
+        "average_pause_before_technical": 8.5,
+        "average_pause_before_behavioral": 3.2,
+        "unusually_long_pauses": [
+            {"timestamp": 180, "duration": 15, "question_type": "technical"}
+        ]
+    },
+    
+    # Visual Indicators
+    "visual_indicators": {
+        "screen_sharing_detected": False,
+        "multiple_monitors_suspected": True,
+        "reading_gestures": 3,
+        "note_taking_visible": False,
+        "phone_usage_detected": False
+    },
+    
+    # Environment
+    "environment": {
+        "background_changes": 0,
+        "lighting_changes": 1,
+        "camera_position_stable": True,
+        "professional_setup": True
+    },
+    
+    # Interview Flow
+    "flow_metrics": {
+        "interruptions_by_candidate": 2,
+        "interruptions_by_interviewer": 1,
+        "connection_issues": 0,
+        "total_silence_periods": 3
+    },
+    
+    # Confidence Metrics
+    "confidence_metrics": {
+        "posture_changes": 8,
+        "fidgeting_instances": 12,
+        "voice_volume_consistency": "stable",
+        "speech_pace_changes": 3,
+        "filler_words_frequency": "moderate"
+    },
+    
+    # Content Flags
+    "content_flags": {
+        "copy_paste_suspected": False,
+        "scripted_responses": ["question_3"],
+        "knowledge_inconsistencies": [],
+        "vocabulary_level_changes": False
+    }
+}
+```
+
+## Usage Examples
+
+### 1. Complete Video Analysis with Metadata Extraction
+```python
+from services.video_analysis_service import analyze_interview_video
+
+# Extract all metadata from video
+metadata = await analyze_interview_video(
+    video_path="interview.mp4",
+    transcript="Optional transcript..."
+)
+```
+
+### 2. Video Interview Evaluation with Scoring
 ```python
 from services.video_interview_scoring_service import evaluate_video_interview_comprehensive
 
@@ -95,8 +206,30 @@ result = await evaluate_video_interview_comprehensive(
     transcript="Interview transcript...",
     job_description="Job requirements...",
     candidate_info="Candidate background...",
-    video_metadata={"duration": 3600, "interruptions": 2}
+    video_metadata=metadata  # From step 1
 )
+```
+
+### 3. Quick Cheating Check
+```python
+from services.video_interview_api import quick_video_check
+
+# Fast integrity check
+result = await quick_video_check("interview.mp4")
+print(f"Cheating detected: {result.has_cheating_indicators}")
+print(f"Severity: {result.cheating_severity}")
+print(f"Issues: {result.key_issues}")
+```
+
+### 4. Confidence-Only Analysis
+```python
+from services.video_interview_api import analyze_candidate_confidence
+
+# Behavioral assessment
+confidence_report = await analyze_candidate_confidence("interview.mp4")
+print(f"Overall: {confidence_report['overall_assessment']}")
+print(f"Eye Contact: {confidence_report['eye_contact']['assessment']}")
+print(f"Body Language: {confidence_report['body_language']['assessment']}")
 ```
 
 ### Overall Candidate Scoring
